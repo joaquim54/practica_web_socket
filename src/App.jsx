@@ -174,19 +174,12 @@ function App() {
         {selectedCrypto.name}
       </h2>
 
-      <p className="mb-6 text-slate-500 dark:text-slate-400">
-        El mercado ha hablado.
-      </p>
-
       <img
         src={fotito_pa_cuando_se_presione}
         alt="Jesus bailando"
         className="mx-auto rounded-2xl"
       />
 
-      <p className="mt-6 text-xl font-bold text-cyan-500">
-        🚀 TO THE MOON 🚀
-      </p>
     </div>
   </div>
 )}
