@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import fotito_pa_cuando_se_presione from "./assets/fotito_pa_cuando_se_presione.gif";
 
 const SOCKET_URL = "wss://ws-feed.exchange.coinbase.com";
 
@@ -17,6 +18,8 @@ function App() {
   const [prices, setPrices] = useState({});
   const [connected, setConnected] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
+  const [selectedCrypto, setSelectedCrypto] = useState(null);
+
 
   useEffect(() => {
     if (darkMode) {
@@ -108,9 +111,9 @@ function App() {
             const data = prices[crypto.symbol];
 
             return (
-              <article
-                key={crypto.symbol}
-                className="rounded-3xl bg-white p-6 shadow-xl transition hover:-translate-y-1 hover:shadow-2xl dark:bg-slate-900"
+              <article key={crypto.symbol}onClick={() => setSelectedCrypto(crypto)}
+  
+                className="cursor-pointer rounded-3xl bg-white p-6 shadow-xl transition hover:-translate-y-1 hover:shadow-2xl dark:bg-slate-900"
               >
                 <div className="mb-4 flex items-center justify-between">
                   <div>
@@ -156,6 +159,37 @@ function App() {
           })}
         </section>
       </section>
+      {selectedCrypto && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <div className="relative w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl dark:bg-slate-900">
+      
+      <button
+        onClick={() => setSelectedCrypto(null)}
+        className="absolute right-4 top-4 text-2xl"
+      >
+        ✖
+      </button>
+
+      <h2 className="mb-4 text-3xl font-black">
+        {selectedCrypto.name}
+      </h2>
+
+      <p className="mb-6 text-slate-500 dark:text-slate-400">
+        El mercado ha hablado.
+      </p>
+
+      <img
+        src={fotito_pa_cuando_se_presione}
+        alt="Jesus bailando"
+        className="mx-auto rounded-2xl"
+      />
+
+      <p className="mt-6 text-xl font-bold text-cyan-500">
+        🚀 TO THE MOON 🚀
+      </p>
+    </div>
+  </div>
+)}
     </main>
   );
 }
